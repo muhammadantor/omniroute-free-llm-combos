@@ -32,13 +32,13 @@ Final decision list dated 29 Nov 2026 ("MY-SIDE FINAL") · researched 21 Nov 202
 
 ### Corrected
 
-- **Logfare model legs:** free and stable → **out as disputed** (absence unproven). Only `logfare/auto` survives, in C16, overflow-only. Logfare logs all requests for research (Privacy Policy v4.1).
+- **Logfare model legs:** free and stable → **out as disputed** (absence unproven). Only `logfare/logfare/auto` survives, in C16, overflow-only. Logfare logs all requests for research (Privacy Policy v4.1).
 - **Qoder `if/` legs:** second pool → **gone**. Qoder is plain-chat-only (no tool calls), so its legs cannot serve as combo legs.
 - **DeepSeek V4 Pro (96.4%) and Kimi K3 (93.4%):** free defaults → **conditional only** (C13 ModelScope real-name gate, C14 SenseNova public beta). There is no verified-free recurring API leg for either as a default anchor.
 - **GLM 5.3 (95.4%):** "paid only — no free route" → **free on Onomeo** (`onomeo/glm-5.3`, 30 calls/5h shared pool) and Runcrate (weekly allowance). The strongest free default anchor in v2.
 - **Onomeo `glm-5.3-flash`:** free → **paid** ($0.18 / $0.60). Not the same as `glm-5.3` (Free).
 - **NVIDIA NIM:** `deepseek-v4-flash-0731` returns **HTTP 410** (dead), and **NVIDIA direct is Bangladesh-blocked** (BD is on the OTP-unsupported-countries list). All direct `nvidia/` legs are gone; NVIDIA models now arrive only through aggregators (OpenRouter, Kilo, Naga, UnoRouter, Requesty, openAdapter).
-- **Mistral:** disputed free tier → **entirely out**. Direct free tier disputed on Mistral's own pages; xKiro Mistral legs dead (zero entries in the live catalog).
+- **Mistral:** disputed free tier → **direct + xKiro out**. Direct free tier disputed on Mistral's own pages; xKiro Mistral legs dead (zero entries in the live catalog). One Mistral Small 3.2 leg survives via MegaNova (unscored, C16).
 - **OpenRouter Gemma 4 `:free`:** listed → **functionally dead** (31B answers ~0–4%; 26B 429 on 37/38 attempts).
 - **OpenCode Zen (`oc/`):** 12 free models on the vendor page → **entirely out**. Free models return 403 to third-party clients since 17 Sep 2026.
 - **LongCat:** "150M tokens/month" → **one-time 10M tokens + KYC** (the v1 figure was wrong).
