@@ -1,0 +1,1115 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "title": "OmniRoute Free LLM Combos",
+    "snapshot_date": "2026-11-21",
+    "omniroute_registry": "v3.8.54 (generated 2026-11-16, 394 providers)",
+    "free_tiers_catalog": "FREE_TIERS.md v3.8.50 (2026-10-18)",
+    "benchmark": "Vals.ai SWE-bench Verified (results dated 2026-09-01; board archived as saturated)",
+    "repository": "https://github.com/muhammadantor/omniroute-free-llm-combos",
+    "license": "CC-BY-4.0",
+    "attribution": "Muhammad Antor / AutomateIQ Labs",
+    "unofficial": true,
+    "disclaimer": "Independent research snapshot. Not affiliated with OmniRoute or any listed provider. Free tiers change without notice; verify every leg before relying on it. No warranty. Not legal advice.",
+    "speed_is_scored": false
+  },
+  "status_legend": {
+    "verified_2026-11-21": "Verified in the 2026-11-21 research round",
+    "carried_not_reprobed": "Carried over from an earlier round; not re-probed",
+    "provisional": "Model ID, limit, or both are unconfirmed",
+    "probe_first": "Disputed or unverified against the current registry; test before use"
+  },
+  "baseline_anchors": [
+    "Nemotron 3 Ultra (69.0%)",
+    "Gemini 3.8 Flash (80.0%)"
+  ],
+  "combos": [
+    {
+      "id": "P1",
+      "tier": "Powerful",
+      "name": "Frontier Reasoning",
+      "suggested_combo_name": "p1-frontier-reasoning",
+      "status": "new",
+      "summary": "The most powerful free capacity in this map. Failover runs in the order listed.",
+      "details_file": "combos-powerful.md",
+      "not_part_of_default_combos": false,
+      "legs": [
+        {
+          "order": 1,
+          "id": "logfare/deepseek-v4-pro",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 96.4,
+          "score_note": null,
+          "free_limit": "No published cap · free, no card",
+          "data_policy": "📝 All requests are logged for research (opt-out: logfare.ai/consent)",
+          "logs_or_trains_on_prompts": true,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "logfare",
+          "notes": "Primary leg. OmniRoute's own probe has seen intermittent 503s — never run it alone. Third-party reports also mention account or community requirements and consent-based tiers; check logfare.ai before relying on it.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 2,
+          "id": "if/deepseek-v4-pro",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 96.4,
+          "score_note": null,
+          "free_limit": "Qoder Community Edition: a daily cap exists, number unpublished · plus ~1M signup credits",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "qoder",
+          "notes": "Same model, second pool — takes over when Logfare returns 503.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 3,
+          "id": "logfare/kimi-k3",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 93.4,
+          "score_note": null,
+          "free_limit": "Same Logfare terms",
+          "data_policy": "📝 All requests are logged for research (opt-out: logfare.ai/consent)",
+          "logs_or_trains_on_prompts": true,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "logfare",
+          "notes": "Primary alternative when DeepSeek is down. Context is 256K on the hosted endpoint (native 1M).",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 4,
+          "id": "if/kimi-k3",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 93.4,
+          "score_note": null,
+          "free_limit": "Same Qoder terms",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "qoder",
+          "notes": "Second pool for Kimi K3.",
+          "excluded_from_defaults": false
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "tier": "Powerful",
+      "name": "Flash Frontier",
+      "suggested_combo_name": "p2-flash-frontier",
+      "status": "new",
+      "summary": "High-scoring Flash variants on hard-capped pools — the measurable backbone.",
+      "details_file": "combos-powerful.md",
+      "not_part_of_default_combos": false,
+      "legs": [
+        {
+          "order": 1,
+          "id": "nvidia/z-ai/glm-5.3-flash",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 92.0,
+          "score_note": null,
+          "free_limit": "NVIDIA: 40 RPM / 10,000 RPD, shared across all NIM models · no token cap",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "NVIDIA NIM",
+          "notes": "Same pool as leg 3 and P4 leg 1. Use for small and medium tasks. NVIDIA's free access is positioned for prototyping and evaluation (per OmniRoute's catalog notes) — check current terms before production use.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 2,
+          "id": "cloudflare-ai/@cf/zai-org/glm-5.3-flash",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 92.0,
+          "score_note": null,
+          "free_limit": "10,000 Neurons/day, shared across Cloudflare's 9 catalog models",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "Cloudflare Workers AI",
+          "notes": "A small daily pool: the second pool for GLM, not the primary.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 3,
+          "id": "nvidia/deepseek-ai/deepseek-v4-flash-0731",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 88.8,
+          "score_note": null,
+          "free_limit": "Same NVIDIA pool (40 RPM / 10k RPD shared)",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "NVIDIA NIM",
+          "notes": "Flash fallback inside the same pool.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 4,
+          "id": "logfare/glm-5.2",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 82.8,
+          "score_note": null,
+          "free_limit": "Same Logfare terms as P1 leg 1",
+          "data_policy": "📝 All requests are logged for research (opt-out: logfare.ai/consent)",
+          "logs_or_trains_on_prompts": true,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "logfare",
+          "notes": "",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 5,
+          "id": "if/glm-5.2",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 82.8,
+          "score_note": null,
+          "free_limit": "Same Qoder terms as P1 leg 2",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "qoder",
+          "notes": "",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 6,
+          "id": "sensenova/deepseek-v4-flash",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 88.8,
+          "score_note": null,
+          "free_limit": "Free Token Plan (public beta, ¥0) · caps conflict: 60,000 credits/5h vs 1,500 calls/5h",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "provisional",
+          "tos_risk": false,
+          "pool": "SenseNova",
+          "notes": "Confirm the exact ID live. If confirmed, it would be a third pool for V4 Flash. Do not budget on it yet.",
+          "excluded_from_defaults": false
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "tier": "Powerful",
+      "name": "Muse + Qwen Frontier",
+      "suggested_combo_name": "p3-muse-qwen-frontier",
+      "status": "new",
+      "summary": "A third frontier family (Muse) plus the strongest free Qwen.",
+      "details_file": "combos-powerful.md",
+      "not_part_of_default_combos": false,
+      "legs": [
+        {
+          "order": 1,
+          "id": "oc/muse-spark-1.2-contributor-free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 86.6,
+          "score_note": "86.6 (xhigh)",
+          "free_limit": "$0.00, recurring · 1M context · no published cap · Responses API only (chat/completions returns empty content)",
+          "data_policy": "📝 Trains on prompts — never use for private or proprietary code",
+          "logs_or_trains_on_prompts": true,
+          "status": "verified_2026-11-21",
+          "tos_risk": true,
+          "pool": "OpenCode Zen",
+          "notes": "Score is Muse Spark 1.2 at xhigh. Zen free models are \"limited time\" and the list rotates; routine coding tasks should keep working while the free listing lasts. ⚠️ OpenCode Zen is ToS-flagged and fragile: OpenCode's own docs say free chat models do not work from other clients, yet OmniRoute's passthrough worked in a 2026-07-14 probe. The list rotates and removed IDs return 401.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 2,
+          "id": "oc/muse-spark-1.3-contributor-free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Same Zen free terms as leg 1",
+          "data_policy": "📝 Trains on prompts — same as leg 1",
+          "logs_or_trains_on_prompts": true,
+          "status": "provisional",
+          "tos_risk": true,
+          "pool": "OpenCode Zen",
+          "notes": "Successor leg. No Vals score for 1.3 — do not transfer 86.6% to it. ⚠️ OpenCode Zen is ToS-flagged and fragile: OpenCode's own docs say free chat models do not work from other clients, yet OmniRoute's passthrough worked in a 2026-07-14 probe. The list rotates and removed IDs return 401.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 3,
+          "id": "if/qwen3.8-max-preview",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 85.6,
+          "score_note": null,
+          "free_limit": "Qoder pool",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "qoder",
+          "notes": "Best free Qwen with a verified score.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 4,
+          "id": "openrouter/meta/muse-spark-1.3-contributor:free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "20 RPM / 50 RPD",
+          "data_policy": "📝 Contributor tier — prompts used for training",
+          "logs_or_trains_on_prompts": true,
+          "status": "provisional",
+          "tos_risk": false,
+          "pool": "OpenRouter",
+          "notes": "Secondary-sourced only; confirm in the live /v1/models. A measurable fallback for the Muse legs.",
+          "excluded_from_defaults": false
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "tier": "Powerful",
+      "name": "Resilient (no Logfare/Qoder)",
+      "suggested_combo_name": "p4-resilient-no-logfare-qoder",
+      "status": "new",
+      "summary": "The fallback Powerful combo for when Logfare and Qoder both tighten at once. Same models, different pools — no single point of failure outside NVIDIA, Cloudflare and Zen.",
+      "details_file": "combos-powerful.md",
+      "not_part_of_default_combos": false,
+      "legs": [
+        {
+          "order": 1,
+          "id": "nvidia/z-ai/glm-5.3-flash",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 92.0,
+          "score_note": null,
+          "free_limit": "NVIDIA shared 40 RPM / 10k RPD",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "NVIDIA NIM",
+          "notes": "Same pool as P2 leg 1.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 2,
+          "id": "cloudflare-ai/@cf/zai-org/glm-5.3-flash",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 92.0,
+          "score_note": null,
+          "free_limit": "Cloudflare 10,000 Neurons/day, shared",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "Cloudflare Workers AI",
+          "notes": "Same pool as P2 leg 2.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 3,
+          "id": "oc/muse-spark-1.2-contributor-free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 86.6,
+          "score_note": null,
+          "free_limit": "Zen free pool · no published cap",
+          "data_policy": "📝 Trains on prompts",
+          "logs_or_trains_on_prompts": true,
+          "status": "verified_2026-11-21",
+          "tos_risk": true,
+          "pool": "OpenCode Zen",
+          "notes": "Same as P3 leg 1. ⚠️ OpenCode Zen is ToS-flagged and fragile: OpenCode's own docs say free chat models do not work from other clients, yet OmniRoute's passthrough worked in a 2026-07-14 probe. The list rotates and removed IDs return 401.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 4,
+          "id": "oc/deepseek-v4.1-flash-free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Zen free · no published cap · 1M context (secondary source)",
+          "data_policy": "📝 Free Zen models may use data for improvement (third-party list — check OpenCode's page)",
+          "logs_or_trains_on_prompts": true,
+          "status": "provisional",
+          "tos_risk": true,
+          "pool": "OpenCode Zen",
+          "notes": "For front-end and routine work. V4.1 Flash has no Vals score — do not give it V4 Flash's 88.8%. ⚠️ OpenCode Zen is ToS-flagged and fragile: OpenCode's own docs say free chat models do not work from other clients, yet OmniRoute's passthrough worked in a 2026-07-14 probe. The list rotates and removed IDs return 401.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 5,
+          "id": "gemini/gemini-3.8-flash",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 80.0,
+          "score_note": null,
+          "free_limit": "20 RPD (supplied by the author; exact free RPD unverified in primary Google docs) · 1M context",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "Gemini",
+          "notes": "Baseline anchor — the foundation of the Powerful tier.",
+          "excluded_from_defaults": false
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "tier": "Medium",
+      "name": "Qwen / Kimi Code",
+      "suggested_combo_name": "m1-qwen-kimi-code",
+      "status": "new",
+      "summary": "Coding-focused medium legs — leans on the Qoder pool.",
+      "details_file": "combos-medium.md",
+      "not_part_of_default_combos": false,
+      "legs": [
+        {
+          "order": 1,
+          "id": "if/qwen3.8-max-preview",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 85.6,
+          "score_note": null,
+          "free_limit": "Qoder pool",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "qoder",
+          "notes": "Best Medium leg (same pool as P3 leg 3 — count it once).",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 2,
+          "id": "if/kimi-k2.7-code",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 78.2,
+          "score_note": null,
+          "free_limit": "Qoder pool",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "qoder",
+          "notes": "Coding-specialised Kimi.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 3,
+          "id": "groq/qwen3-32b",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "200K tokens/day per-model cap ≈ a few medium agent tasks a day",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "provisional",
+          "tos_risk": false,
+          "pool": "Groq",
+          "notes": "No Vals score for this ID — do not transfer Qwen3.8 27B's 86.0%.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 4,
+          "id": "nvidia/qwen/qwen3-next-80b-a3b-instruct",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Shared NVIDIA pool (40 RPM / 10k RPD)",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "provisional",
+          "tos_risk": false,
+          "pool": "NVIDIA NIM",
+          "notes": "No Vals score.",
+          "excluded_from_defaults": false
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "tier": "Medium",
+      "name": "Steady GLM / Gemini",
+      "suggested_combo_name": "m2-steady-glm-gemini",
+      "status": "carried + corrected",
+      "summary": "Steady, slower-paced reliable fillers that run alongside the baseline.",
+      "details_file": "combos-medium.md",
+      "not_part_of_default_combos": false,
+      "legs": [
+        {
+          "order": 1,
+          "id": "glm-cn/glm-4.7-flash",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 69.4,
+          "score_note": null,
+          "free_limit": "Permanently free · no published cap · 200K context",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "carried_not_reprobed",
+          "tos_risk": false,
+          "pool": "glm-cn",
+          "notes": "A steady low-rate filler.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 2,
+          "id": "gemini/gemini-3.8-flash",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 80.0,
+          "score_note": null,
+          "free_limit": "20 RPD (supplied by the author; exact free RPD unverified)",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "carried_not_reprobed",
+          "tos_risk": false,
+          "pool": "Gemini",
+          "notes": "Baseline anchor. Medium anchor — do not count it twice.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 3,
+          "id": "mistral/mistral-medium-3-5",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 66.4,
+          "score_note": null,
+          "free_limit": "~1.00B tokens/month audited pool · 2 RPM / 500K TPM",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "probe_first",
+          "tos_risk": false,
+          "pool": "Mistral",
+          "notes": "Disputed — OmniRoute Issue #16279: new free accounts may get 403/429 on large/medium models. The audited figure predates the dispute (console-verified 2026-09-02). The vendor-reported 77.6% is a different setup. Medium 3.5 is also deprecated (2026-10-31) and retires 2027-04-30.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 4,
+          "id": "mistral/codestral-latest",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Same disputed pool",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "probe_first",
+          "tos_risk": false,
+          "pool": "Mistral",
+          "notes": "Codestral/Ministral may still answer when large/medium are blocked.",
+          "excluded_from_defaults": false
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "tier": "Medium",
+      "name": "Zen Rotating Pool",
+      "suggested_combo_name": "m3-zen-rotating-pool",
+      "status": "new",
+      "summary": "OpenCode Zen's rotating free pool, per the vendor page on 2026-11-21. Except Nemotron, every model here is unscored on Vals, and only LongCat publishes a cap. For routine and front-end work — not a scored core.",
+      "details_file": "combos-medium.md",
+      "not_part_of_default_combos": false,
+      "legs": [
+        {
+          "order": 1,
+          "id": "oc/deepseek-v4.1-flash-free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Zen free · 1M context (secondary source)",
+          "data_policy": "📝 Free Zen models may use data for improvement (third-party list — check OpenCode's page)",
+          "logs_or_trains_on_prompts": true,
+          "status": "provisional",
+          "tos_risk": true,
+          "pool": "OpenCode Zen",
+          "notes": "No Vals score. ⚠️ OpenCode Zen is ToS-flagged and fragile: OpenCode's own docs say free chat models do not work from other clients, yet OmniRoute's passthrough worked in a 2026-07-14 probe. The list rotates and removed IDs return 401.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 2,
+          "id": "oc/nemotron-3.5-lightning-free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Zen free pool",
+          "data_policy": "📝 Free Zen models may use data for improvement (third-party list — check OpenCode's page)",
+          "logs_or_trains_on_prompts": true,
+          "status": "verified_2026-11-21",
+          "tos_risk": true,
+          "pool": "OpenCode Zen",
+          "notes": "No Vals score. ⚠️ OpenCode Zen is ToS-flagged and fragile: OpenCode's own docs say free chat models do not work from other clients, yet OmniRoute's passthrough worked in a 2026-07-14 probe. The list rotates and removed IDs return 401.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 3,
+          "id": "oc/beam-free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Zen free pool",
+          "data_policy": "📝 Free Zen models may use data for improvement (third-party list — check OpenCode's page)",
+          "logs_or_trains_on_prompts": true,
+          "status": "verified_2026-11-21",
+          "tos_risk": true,
+          "pool": "OpenCode Zen",
+          "notes": "No Vals score. ⚠️ OpenCode Zen is ToS-flagged and fragile: OpenCode's own docs say free chat models do not work from other clients, yet OmniRoute's passthrough worked in a 2026-07-14 probe. The list rotates and removed IDs return 401.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 4,
+          "id": "oc/hy4-flash-free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Zen free pool",
+          "data_policy": "📝 Free Zen models may use data for improvement (third-party list — check OpenCode's page)",
+          "logs_or_trains_on_prompts": true,
+          "status": "verified_2026-11-21",
+          "tos_risk": true,
+          "pool": "OpenCode Zen",
+          "notes": "No Vals score. ⚠️ OpenCode Zen is ToS-flagged and fragile: OpenCode's own docs say free chat models do not work from other clients, yet OmniRoute's passthrough worked in a 2026-07-14 probe. The list rotates and removed IDs return 401.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 5,
+          "id": "oc/mimo-v2.6-flash-free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Zen free pool",
+          "data_policy": "📝 Free Zen models may use data for improvement (third-party list — check OpenCode's page)",
+          "logs_or_trains_on_prompts": true,
+          "status": "verified_2026-11-21",
+          "tos_risk": true,
+          "pool": "OpenCode Zen",
+          "notes": "No Vals score. ⚠️ OpenCode Zen is ToS-flagged and fragile: OpenCode's own docs say free chat models do not work from other clients, yet OmniRoute's passthrough worked in a 2026-07-14 probe. The list rotates and removed IDs return 401.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 6,
+          "id": "oc/longcat-2.5-free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "100 requests/day — the only numeric limit on OpenCode's own Zen free page",
+          "data_policy": "📝 Free Zen models may use data for improvement (third-party list — check OpenCode's page)",
+          "logs_or_trains_on_prompts": true,
+          "status": "verified_2026-11-21",
+          "tos_risk": true,
+          "pool": "OpenCode Zen",
+          "notes": "No Vals score. ⚠️ OpenCode Zen is ToS-flagged and fragile: OpenCode's own docs say free chat models do not work from other clients, yet OmniRoute's passthrough worked in a 2026-07-14 probe. The list rotates and removed IDs return 401.",
+          "excluded_from_defaults": false
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "tier": "Medium",
+      "name": "SenseNova Beta + ModelScope Spillover",
+      "suggested_combo_name": "m4-sensenova-modelscope",
+      "status": "new · all provisional",
+      "summary": "Possible third pools. Nothing here is budgetable until the model IDs are confirmed live.",
+      "details_file": "combos-medium.md",
+      "not_part_of_default_combos": false,
+      "legs": [
+        {
+          "order": 1,
+          "id": "sensenova/deepseek-v4-flash",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 88.8,
+          "score_note": null,
+          "free_limit": "Free beta · caps conflict: 60k credits/5h vs 1,500 calls/5h",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "provisional",
+          "tos_risk": false,
+          "pool": "SenseNova",
+          "notes": "Confirm the ID live. A third pool for V4 Flash.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 2,
+          "id": "sensenova/kimi-k3",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 93.4,
+          "score_note": null,
+          "free_limit": "Same beta terms",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "provisional",
+          "tos_risk": false,
+          "pool": "SenseNova",
+          "notes": "Confirm the ID live. A third pool for Kimi K3.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 3,
+          "id": "sensenova/glm-5.2",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 82.8,
+          "score_note": null,
+          "free_limit": "Same beta terms",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "provisional",
+          "tos_risk": false,
+          "pool": "SenseNova",
+          "notes": "Confirm the ID live. A third pool for GLM 5.2.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 4,
+          "id": "modelscope/deepseek-v4-pro",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": 96.4,
+          "score_note": null,
+          "free_limit": "ID and limit unverified",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "provisional",
+          "tos_risk": false,
+          "pool": "ModelScope",
+          "notes": "ModelScope has a free tier, but it is regional-identity gated. Confirm in the live catalog.",
+          "excluded_from_defaults": false
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "tier": "Low",
+      "name": "Kilo + OC Rotating + LongCat",
+      "suggested_combo_name": "l1-kilo-oc-longcat",
+      "status": "carried",
+      "summary": "Key-less fillers for light work and overflow.",
+      "details_file": "combos-low.md",
+      "not_part_of_default_combos": false,
+      "legs": [
+        {
+          "order": 1,
+          "id": "kilo-gateway (auto-free, rotating)",
+          "id_is_wildcard_or_descriptive": true,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "200 requests/hour per IP · no key needed",
+          "data_policy": "📝 Free prompts may be logged or used for training",
+          "logs_or_trains_on_prompts": true,
+          "status": "carried_not_reprobed",
+          "tos_risk": false,
+          "pool": "Kilo Gateway",
+          "notes": "The lineup includes nvidia/nemotron-3-ultra-550b-a55b:free — a duplicate of the baseline, so filler only.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 2,
+          "id": "oc/*-free (rotating set)",
+          "id_is_wildcard_or_descriptive": true,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "No published cap · the list changes · removed IDs return 401",
+          "data_policy": "📝 Free Zen models may use data for improvement (third-party list — check OpenCode's page)",
+          "logs_or_trains_on_prompts": true,
+          "status": "carried_not_reprobed",
+          "tos_risk": true,
+          "pool": "OpenCode Zen",
+          "notes": "For example oc/nemotron-3-ultra-free, oc/mimo-v2.5-free, oc/hy3-free, oc/north-mini-code-free. ⚠️ OpenCode Zen is ToS-flagged and fragile: OpenCode's own docs say free chat models do not work from other clients, yet OmniRoute's passthrough worked in a 2026-07-14 probe. The list rotates and removed IDs return 401.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 3,
+          "id": "longcat/longcat-2.5",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Audited 150M tokens/month",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "carried_not_reprobed",
+          "tos_risk": false,
+          "pool": "LongCat",
+          "notes": "Unscored. Reached via lc/. Conflicts with the 50M/day claimed in PR #516 — go with the audited figure.",
+          "excluded_from_defaults": false
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "tier": "Low",
+      "name": "OpenRouter :free + Pollinations",
+      "suggested_combo_name": "l2-openrouter-pollinations",
+      "status": "carried + corrected",
+      "summary": "Small but dependable daily quotas.",
+      "details_file": "combos-low.md",
+      "not_part_of_default_combos": false,
+      "legs": [
+        {
+          "order": 1,
+          "id": "openrouter/*:free",
+          "id_is_wildcard_or_descriptive": true,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "20 RPM / 50 RPD (1,000 RPD after a one-time $10 top-up)",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "carried_not_reprobed",
+          "tos_risk": false,
+          "pool": "OpenRouter",
+          "notes": "DeepSeek/Qwen/GLM :free variants — confirm exact IDs in the live /v1/models. Corrected from 200 RPD. One widely used list says the quota is shared across all :free models; verify.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 2,
+          "id": "openrouter/meta/muse-spark-1.3-contributor:free",
+          "id_is_wildcard_or_descriptive": false,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "50 RPD",
+          "data_policy": "📝 Contributor tier — prompts used for training",
+          "logs_or_trains_on_prompts": true,
+          "status": "provisional",
+          "tos_risk": false,
+          "pool": "OpenRouter",
+          "notes": "Secondary-sourced only.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 3,
+          "id": "pollinations/*",
+          "id_is_wildcard_or_descriptive": true,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Key-less · no published cap",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "carried_not_reprobed",
+          "tos_risk": false,
+          "pool": "Pollinations",
+          "notes": "Examples listed include GPT-5, Claude, DeepSeek, Llama 4. Exact IDs and quality are unverified.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 4,
+          "id": "reka/*",
+          "id_is_wildcard_or_descriptive": true,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "$10/month recurring free API credit",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "probe_first",
+          "tos_risk": false,
+          "pool": "Reka",
+          "notes": "From FREE_TIERS v3.8.12 — not re-verified against v3.8.54.",
+          "excluded_from_defaults": false
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "tier": "Low",
+      "name": "Mistral Disputed + Vibe Side Lane",
+      "suggested_combo_name": "l3-mistral-vibe",
+      "status": "new",
+      "summary": "One disputed API pool, and one parallel lane that lives outside OmniRoute.",
+      "details_file": "combos-low.md",
+      "not_part_of_default_combos": false,
+      "legs": [
+        {
+          "order": 1,
+          "id": "mistral/* (large-latest, small-latest, devstral-latest, codestral-latest)",
+          "id_is_wildcard_or_descriptive": true,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Disputed pool — probe first (Issue #16279)",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "probe_first",
+          "tos_risk": false,
+          "pool": "Mistral",
+          "notes": "New free accounts may get 403 tier_not_allowed or 429. Devstral 2 left the API on 2026-07-31.",
+          "excluded_from_defaults": false
+        },
+        {
+          "order": 2,
+          "id": "Mistral Vibe Code — side lane, not an OmniRoute leg",
+          "id_is_wildcard_or_descriptive": true,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Free: $10/month API credit + limited sessions + 2 web sessions/day",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": false,
+          "pool": "Mistral Vibe",
+          "notes": "Runs in Vibe's own CLI/IDE. Set active_model = \"mistral-large-4-0\" and avoid the deprecated Medium 3.5. Do not count its credit as combo tokens.",
+          "excluded_from_defaults": false
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "tier": "Low",
+      "name": "Opt-in Risky / Excluded",
+      "suggested_combo_name": "l4-opt-in-risky-excluded",
+      "status": "new · not in default combos",
+      "summary": "Not part of any default combo. Listed with reasons so that leaving them out is a conscious decision.",
+      "details_file": "combos-low.md",
+      "not_part_of_default_combos": true,
+      "legs": [
+        {
+          "order": 1,
+          "id": "agy/* (Antigravity)",
+          "id_is_wildcard_or_descriptive": true,
+          "vals_score": null,
+          "score_note": "Opus 78.2 · Sonnet 77.4 · Gemini 80.0",
+          "free_limit": "Google publishes no number — a weekly refreshing quota only",
+          "data_policy": "—",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": true,
+          "pool": "Antigravity",
+          "notes": "Not recommended. Terms §6 prohibits accessing the service through third-party tools; suspensions are documented (Feb and Nov 2026); the Claude models are being removed on 2026-11-30.",
+          "excluded_from_defaults": true
+        },
+        {
+          "order": 2,
+          "id": "muse-spark-web / ms-web",
+          "id_is_wildcard_or_descriptive": true,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Key-less · 3 models · no published limits",
+          "data_policy": "—",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": true,
+          "pool": "Muse web",
+          "notes": "Meta's terms prohibit automated access; cookie-based route with emulated tool calls. Fragile — excluded.",
+          "excluded_from_defaults": true
+        },
+        {
+          "order": 3,
+          "id": "kr/* (Kiro)",
+          "id_is_wildcard_or_descriptive": true,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "~25K tokens/month in total",
+          "data_policy": "—",
+          "logs_or_trains_on_prompts": false,
+          "status": "verified_2026-11-21",
+          "tos_risk": true,
+          "pool": "Kiro",
+          "notes": "kr/claude-sonnet-4.5, kr/deepseek-3.2, kr/glm-5, kr/qwen3-coder-next. ToS flagged. Emergency use only — a few prompts a month.",
+          "excluded_from_defaults": true
+        },
+        {
+          "order": 4,
+          "id": "tr/auto (Trae)",
+          "id_is_wildcard_or_descriptive": true,
+          "vals_score": null,
+          "score_note": null,
+          "free_limit": "Trae Free: Auto mode only · 5,000 autocompletions/month · 2 concurrent cloud tasks · no SOLO mode",
+          "data_policy": "Not verified",
+          "logs_or_trains_on_prompts": false,
+          "status": "provisional",
+          "tos_risk": true,
+          "pool": "Trae",
+          "notes": "Confirm the exact ID live. Autocompletions only (~167/day if spread evenly) — not agent-task capacity.",
+          "excluded_from_defaults": true
+        }
+      ]
+    }
+  ],
+  "models_by_vals_score": [
+    {
+      "name": "DeepSeek V4 Pro 0813",
+      "vals_score": 96.4,
+      "free_routes": [
+        "logfare/deepseek-v4-pro",
+        "if/deepseek-v4-pro"
+      ],
+      "notes": "1M context. Best score of any free model mapped. Free routes may log prompts (see combo cards)."
+    },
+    {
+      "name": "GLM 5.3",
+      "vals_score": 95.4,
+      "free_routes": [],
+      "notes": "Paid only — no free route. Do not count it as free; only its Flash variant is free."
+    },
+    {
+      "name": "Kimi K3",
+      "vals_score": 93.4,
+      "free_routes": [
+        "logfare/kimi-k3",
+        "if/kimi-k3"
+      ],
+      "notes": "Native 1M context; typically 256K on hosted endpoints."
+    },
+    {
+      "name": "GLM 5.3 Flash",
+      "vals_score": 92.0,
+      "free_routes": [
+        "nvidia/z-ai/glm-5.3-flash",
+        "cloudflare-ai/@cf/zai-org/glm-5.3-flash"
+      ],
+      "notes": "Paid on Z.AI direct ($0.15 / $0.50 per 1M tokens); free only through NVIDIA and Cloudflare."
+    },
+    {
+      "name": "DeepSeek V4 Flash 0731",
+      "vals_score": 88.8,
+      "free_routes": [
+        "nvidia/deepseek-ai/deepseek-v4-flash-0731"
+      ],
+      "notes": "SenseNova pool is provisional."
+    },
+    {
+      "name": "Muse Spark 1.2 (xhigh)",
+      "vals_score": 86.6,
+      "free_routes": [
+        "oc/muse-spark-1.2-contributor-free"
+      ],
+      "notes": "Trains on prompts. Served via OpenCode Zen (ToS-flagged, fragile). No Vals score exists for 1.3 — do not transfer this number."
+    },
+    {
+      "name": "Qwen3.8 27B",
+      "vals_score": 86.0,
+      "free_routes": [
+        "openference (limits unverified)"
+      ],
+      "notes": "Not in any combo — verification pending."
+    },
+    {
+      "name": "Qwen3.8 Max (0902)",
+      "vals_score": 85.6,
+      "free_routes": [
+        "if/qwen3.8-max-preview"
+      ],
+      "notes": "Qoder pool."
+    },
+    {
+      "name": "GLM 5.2",
+      "vals_score": 82.8,
+      "free_routes": [
+        "logfare/glm-5.2",
+        "if/glm-5.2",
+        "nvidia/z-ai/glm-5.2"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "Gemini 3.8 Flash",
+      "vals_score": 80.0,
+      "free_routes": [
+        "gemini/gemini-3.8-flash"
+      ],
+      "notes": "Baseline anchor. 20 RPD supplied by the author; exact free RPD unverified. 1M context."
+    },
+    {
+      "name": "Kimi K2.7 Code",
+      "vals_score": 78.2,
+      "free_routes": [
+        "if/kimi-k2.7-code"
+      ],
+      "notes": "Qoder pool."
+    },
+    {
+      "name": "Claude Opus 4.6",
+      "vals_score": 78.2,
+      "free_routes": [],
+      "notes": "Only via Antigravity — ToS risk, being removed 2026-11-30. Excluded (L4)."
+    },
+    {
+      "name": "Claude Sonnet 4.6",
+      "vals_score": 77.4,
+      "free_routes": [],
+      "notes": "Only via Antigravity — ToS risk, being removed 2026-11-30. Excluded (L4)."
+    },
+    {
+      "name": "GLM 5.1",
+      "vals_score": 76.4,
+      "free_routes": [
+        "nvidia/z-ai/glm-5.1"
+      ],
+      "notes": "NVIDIA trial pool."
+    },
+    {
+      "name": "GLM 4.7",
+      "vals_score": 69.4,
+      "free_routes": [
+        "glm-cn/glm-4.7-flash"
+      ],
+      "notes": "Permanently free, no published cap."
+    },
+    {
+      "name": "Nemotron 3 Ultra",
+      "vals_score": 69.0,
+      "free_routes": [
+        "oc/nemotron-3-ultra-free",
+        "Kilo Gateway"
+      ],
+      "notes": "Baseline anchor. Duplicate routes — adds no new capacity, fallback only."
+    },
+    {
+      "name": "DeepSeek V3.2",
+      "vals_score": 67.6,
+      "free_routes": [
+        "kr/deepseek-3.2"
+      ],
+      "notes": "Kiro's tiny pool (~25K tokens/month) — emergency only (L4)."
+    },
+    {
+      "name": "Mistral Medium 3.5",
+      "vals_score": 66.4,
+      "free_routes": [
+        "mistral/mistral-medium-3-5"
+      ],
+      "notes": "Probe first (Issue #16279). Deprecated 2026-10-31, retires 2027-04-30. Vendor-reported 77.6% is a different setup."
+    }
+  ],
+  "unscored_models": [
+    "Muse Spark 1.3",
+    "DeepSeek V4.1 Flash",
+    "Qwen3-32B",
+    "Qwen3-235B",
+    "Qwen3-Next-80B",
+    "Kimi K3.1 Pro",
+    "Mistral Large 4",
+    "MiniMax M3",
+    "LongCat 2.5",
+    "SenseNova 6.8 Flash Lite",
+    "and the rest of Zen's rotating models (except Nemotron)"
+  ],
+  "corrections_to_common_advice": [
+    {
+      "claim": "OpenRouter free = 200 requests/day",
+      "finding": "50/day on a zero-credit account; 1,000/day after a one-time $10 top-up"
+    },
+    {
+      "claim": "Cerebras gives 1M tokens/day, recurring",
+      "finding": "One-time $5 credit; payment method required; expires in 30 days"
+    },
+    {
+      "claim": "NVIDIA NIM serves DeepSeek V4 Pro",
+      "finding": "Retired (HTTP 410); use deepseek-v4-flash-0731"
+    },
+    {
+      "claim": "GLM-5.3-Flash is free on Z.AI direct",
+      "finding": "Paid there ($0.15 in / $0.50 out per 1M tokens); free only via NVIDIA and Cloudflare"
+    },
+    {
+      "claim": "Mistral API free tier is ~1.00B tokens/month",
+      "finding": "Disputed (OmniRoute Issue #16279); probe before budgeting"
+    },
+    {
+      "claim": "Qwen OAuth still has a free tier",
+      "finding": "Deprecated; free tier closed 2026-04-15"
+    },
+    {
+      "claim": "OpenCode Zen has 10 free models",
+      "finding": "Vendor page lists 12 (2026-11-21); list rotates; removed IDs return 401"
+    },
+    {
+      "claim": "Antigravity is safe through third-party tools",
+      "finding": "Terms prohibit it; suspensions documented (Feb and Nov 2026)"
+    }
+  ]
+}
