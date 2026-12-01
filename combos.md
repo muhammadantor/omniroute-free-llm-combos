@@ -695,7 +695,7 @@ Full table in [README.md](README.md#ceiling--pools-counted-once). Summary: **~30
 
 Not in any default combo — listed so leaving them out is a conscious decision. Full reasons in [README.md](README.md#excluded-lanes).
 
-Mistral (entirely out) · Inkling (delisted) · OpenRouter Gemma 4 `:free` (functionally dead) · Onomeo `glm-5.3-flash` (paid) · Logfare model legs (disputed; only `logfare/auto` survives) · NVIDIA direct (Bangladesh-blocked) · DeepSeek V4 Pro / Kimi K3 as defaults (conditional lanes only) · DeepSeek V3.2 (dead everywhere) · OpenCode Zen (403 since 17 Sep 2026) · Antigravity (ToS, suspensions) · Muse Spark Web (ToS, fragile) · Kiro (tiny pool, ToS) · Trae (unverified) · Mistral Vibe Code (not an OmniRoute provider).
+Mistral direct + xKiro (out; one Mistral Small 3.2 leg via MegaNova, C16) · Inkling (delisted) · OpenRouter Gemma 4 `:free` (functionally dead) · Onomeo `glm-5.3-flash` (paid) · Logfare model legs (disputed; only `logfare/logfare/auto` survives) · NVIDIA direct (Bangladesh-blocked) · DeepSeek V4 Pro / Kimi K3 as defaults (conditional lanes only) · DeepSeek V3.2 (dead everywhere) · OpenCode Zen (403 since 17 Sep 2026) · Antigravity (ToS, suspensions) · Muse Spark Web (ToS, fragile) · Kiro (tiny pool, ToS) · Trae (unverified) · Mistral Vibe Code (not an OmniRoute provider).
 
 ## Still Unverified
 
