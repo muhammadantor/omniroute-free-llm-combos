@@ -481,9 +481,9 @@
     {"claim": "GLM-5.3-Flash is free on Z.AI direct", "finding": "Paid there ($0.15 in / $0.50 out per 1M tokens); free only via UnoRouter and Runcrate"},
     {"claim": "Onomeo glm-5.3-flash is free like glm-5.3", "finding": "Paid ($0.18 / $0.60). Not the same as glm-5.3 (Free)"},
     {"claim": "NVIDIA NIM free tier works everywhere", "finding": "Bangladesh-blocked (BD is on the OTP-unsupported-countries list)"},
-    {"claim": "Mistral API free tier is ~1.00B tokens/month", "finding": "Disputed (OmniRoute Issue #16279) — and entirely out of v2"},
+    {"claim": "Mistral API free tier is ~1.00B tokens/month", "finding": "Disputed (OmniRoute Issue #16279). Direct + xKiro legs out of v2; one Mistral Small 3.2 leg survives via MegaNova (unscored, C16)"},
     {"claim": "OpenRouter Gemma 4 :free works", "finding": "Functionally dead (31B answers ~0–4%; 26B 429 on 37/38 attempts)"},
-    {"claim": "Logfare model legs are free and stable", "finding": "Out as disputed (absence unproven). Only logfare/auto survives, in C16, overflow-only"},
+    {"claim": "Logfare model legs are free and stable", "finding": "Out as disputed (absence unproven). Only logfare/logfare/auto survives, in C16, overflow-only"},
     {"claim": "Qwen OAuth still has a free tier", "finding": "Deprecated; free tier closed 2026-04-15"},
     {"claim": "DeepSeek V3.2 is a usable free fallback", "finding": "Dead everywhere"},
     {"claim": "Antigravity is safe through third-party tools", "finding": "Terms prohibit it; suspensions documented (Feb and Nov 2026)"}
@@ -526,11 +526,11 @@
     "max_private_never_nested": "max-private (C6) is never nested into max-master."
   },
   "excluded_lanes": [
-    {"lane": "Mistral (direct + xKiro)", "reason": "Direct free tier disputed on Mistral's own pages; xKiro Mistral legs dead (zero entries in live catalog) — entirely out"},
+    {"lane": "Mistral (direct + xKiro)", "reason": "Direct free tier disputed on Mistral's own pages; xKiro Mistral legs dead (zero entries in live catalog) — out of v2. One Mistral Small 3.2 leg survives via MegaNova (unscored, C16)"},
     {"lane": "Inkling (OpenRouter)", "reason": "Delisted (404 on 5 Nov and 19 Nov)"},
     {"lane": "OpenRouter Gemma 4 :free (31B + 26B)", "reason": "Listed but functionally dead (31B answers ~0–4%; 26B 429 on 37/38 attempts)"},
     {"lane": "Onomeo glm-5.3-flash", "reason": "PAID ($0.18 / $0.60). Not the same as glm-5.3 (Free)"},
-    {"lane": "Logfare model legs", "reason": "Out as disputed (absence unproven). Only logfare/auto survives (C16)"},
+    {"lane": "Logfare model legs", "reason": "Out as disputed (absence unproven). Only logfare/logfare/auto survives (C16)"},
     {"lane": "NVIDIA direct", "reason": "Bangladesh-blocked (BD on OTP-unsupported-countries list)"},
     {"lane": "DeepSeek V4 Pro / Kimi K3", "reason": "Conditional lanes only (C13/C14). No verified-free recurring API leg anywhere as a default anchor"},
     {"lane": "DeepSeek V3.2", "reason": "Dead everywhere"},
